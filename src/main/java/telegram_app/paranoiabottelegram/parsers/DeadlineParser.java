@@ -1,4 +1,4 @@
-package telegram_app.paranoiabottelegram;
+package telegram_app.paranoiabottelegram.parsers;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
