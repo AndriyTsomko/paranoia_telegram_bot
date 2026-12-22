@@ -1,9 +1,8 @@
 package telegram_app.paranoiabottelegram.telegram;
 
 import lombok.RequiredArgsConstructor;
-import lombok.SneakyThrows;
 import org.springframework.stereotype.Component;
-import org.telegram.telegrambots.longpolling.util.LongPollingSingleThreadUpdateConsumer;
+import org.telegram.telegrambots.longpolling.util.DefaultLongPollingUpdateConsumer;
 import org.telegram.telegrambots.meta.api.objects.CallbackQuery;
 import org.telegram.telegrambots.meta.api.objects.Update;
 import org.telegram.telegrambots.meta.api.objects.message.Message;
@@ -18,13 +17,12 @@ import java.util.List;
 
 @Component
 @RequiredArgsConstructor
-public class UpdateConsumer implements LongPollingSingleThreadUpdateConsumer {
+public class UpdateConsumer extends DefaultLongPollingUpdateConsumer {
     private final List<CallbackQueryHandler> callbackQueryHandlerList;
     private final List<MessageHandler> messageHandlerList;
     private final FileFieldInputHandler fileFieldInputHandler;
     private final UserStateService userStateService;
 
-    @SneakyThrows
     @Override
     public void consume(Update update) {
         if (update.hasMessage()) {

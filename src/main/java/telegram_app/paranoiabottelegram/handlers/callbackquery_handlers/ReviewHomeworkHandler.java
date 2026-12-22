@@ -2,7 +2,7 @@ package telegram_app.paranoiabottelegram.handlers.callbackquery_handlers;
 
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.objects.CallbackQuery;
-import telegram_app.paranoiabottelegram.HomeworkPrinter;
+import telegram_app.paranoiabottelegram.services.HomeworkSender;
 import telegram_app.paranoiabottelegram.constants.Constants;
 import telegram_app.paranoiabottelegram.handlers.abstract_classes.AbstractCallbackQueryHandler;
 import telegram_app.paranoiabottelegram.models.BotState;
@@ -13,13 +13,13 @@ import telegram_app.paranoiabottelegram.telegram.TelegramMessageSender;
 
 @Component
 public class ReviewHomeworkHandler extends AbstractCallbackQueryHandler {
-    private final HomeworkPrinter homeworkPrinter;
+    private final HomeworkSender homeworkSender;
 
     public ReviewHomeworkHandler(KeyboardService keyboardService,
                                  TelegramMessageSender telegramMessageSender,
-                                 UserStateService userStateService, HomeworkPrinter homeworkPrinter) {
+                                 UserStateService userStateService, HomeworkSender homeworkSender) {
         super(keyboardService, telegramMessageSender, userStateService);
-        this.homeworkPrinter = homeworkPrinter;
+        this.homeworkSender = homeworkSender;
     }
 
     @Override
@@ -29,7 +29,7 @@ public class ReviewHomeworkHandler extends AbstractCallbackQueryHandler {
 
         telegramMessageSender.deleteMessage(chatId, messageId);
 
-        homeworkPrinter.printHomework(userState);
+        homeworkSender.printHomework(userState);
         telegramMessageSender.sendMessage(chatId, "Оберіть пункт меню", keyboardService.getHomeworkInlineKeyboard(userState));
     }
 

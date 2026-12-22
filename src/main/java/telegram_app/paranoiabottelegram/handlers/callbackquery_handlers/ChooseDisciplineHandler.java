@@ -12,6 +12,8 @@ import telegram_app.paranoiabottelegram.services.KeyboardService;
 import telegram_app.paranoiabottelegram.services.UserStateService;
 import telegram_app.paranoiabottelegram.telegram.TelegramMessageSender;
 
+import java.util.List;
+
 @Component
 public class ChooseDisciplineHandler extends AbstractCallbackQueryHandler {
     private final DisciplineService disciplineService;
@@ -27,16 +29,45 @@ public class ChooseDisciplineHandler extends AbstractCallbackQueryHandler {
 
     @Override
     public void handle(CallbackQuery callbackQuery, UserState userState) {
-        DisciplineLecturer disciplineLecturer = disciplineLecturerService.findByDiscipline(callbackQuery.getData()).get();
-        userState.setDisciplineLecturer(disciplineLecturer);
-        userState.setState(BotState.CREATING_HOMEWORK);
-        userStateService.save(userState);
-
         Long chatId = userState.getChatId();
         Integer messageId = callbackQuery.getMessage().getMessageId();
 
-        telegramMessageSender.deleteMessage(chatId, messageId);
-        telegramMessageSender.sendMessage(chatId, "Виберіть пункт меню", keyboardService.getHomeworkInlineKeyboard(userState));
+        List<DisciplineLecturer> disciplineLecturerList =
+                disciplineLecturerService.
+                        findByDisciplineId(
+                                Long.parseLong(callbackQuery.getData())
+                        );
+
+        if (disciplineLecturerList.isEmpty()) {
+            userState.setState(BotState.CREATING_HOMEWORK);
+            userStateService.save(userState);
+            telegramMessageSender.deleteMessage(chatId, messageId);
+
+            telegramMessageSender.sendMessage(chatId, "Помилка. Виберіть іншу дисципліну");
+            throw new RuntimeException("Помилка вибору дисципліни. Id: " + callbackQuery.getData());
+        } else if (disciplineLecturerList.size() > 1) {
+            userState.setState(BotState.AWAITING_LECTURER);
+
+            userStateService.save(userState);
+            telegramMessageSender.deleteMessage(chatId, messageId);
+            telegramMessageSender.sendMessage(
+                    chatId,
+                    "Виберіть викладача",
+                    keyboardService.getLecturerInlineKeyboard(disciplineLecturerList)
+            );
+        } else {
+            userState.setDisciplineLecturer(disciplineLecturerList.get(0));
+            userState.setState(BotState.CREATING_HOMEWORK);
+
+            userStateService.save(userState);
+            telegramMessageSender.deleteMessage(chatId, messageId);
+            telegramMessageSender.sendMessage(
+                    chatId,
+                    "Виберіть пункт меню",
+                    keyboardService.getHomeworkInlineKeyboard(userState)
+            );
+        }
+
     }
 
     @Override
@@ -65,6 +96,6 @@ public class ChooseDisciplineHandler extends AbstractCallbackQueryHandler {
     }
 
     private boolean find(String data){
-        return disciplineService.findAll().stream().anyMatch(discipline -> discipline.getName().equals(data));
+        return disciplineService.findAll().stream().anyMatch(discipline -> String.valueOf(discipline.getId()).equals(data));
     }
 }

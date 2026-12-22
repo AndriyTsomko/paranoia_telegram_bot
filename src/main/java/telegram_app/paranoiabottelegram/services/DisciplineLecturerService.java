@@ -58,9 +58,27 @@ public class DisciplineLecturerService
     public Optional<DisciplineLecturer> findById(Long id) {
         return repository.findById(id).stream().map(disciplineLecturerMapper::toModel).findFirst();
     }
+    public Optional<DisciplineLecturer> findByLecturerIdAndDisciplineId(Long lecturerId, Long disciplineId) {
+        return repository
+                .findDisciplineLecturerEntityByLecturerIdAndDisciplineId(lecturerId, disciplineId)
+                .stream()
+                .findFirst()
+                .map(disciplineLecturerMapper::toModel);
+    }
 
-    public Optional<DisciplineLecturer> findByDiscipline(String disciplineName){
-        return repository.findDisciplineLecturerEntityByDisciplineName(disciplineName).stream()
-                .map(disciplineLecturerMapper::toModel).findFirst();
+    public Optional<DisciplineLecturer> findByLecturerNameAndDisciplineName(String lecturerName, String disciplineName) {
+        return repository
+                .findFirstByLecturerNameAndDisciplineName(lecturerName, disciplineName)
+                .stream()
+                .findFirst()
+                .map(disciplineLecturerMapper::toModel);
+    }
+
+    public List<DisciplineLecturer> findByDisciplineId(Long disciplineId) {
+        return repository
+                .findDisciplineLecturerEntitiesByDisciplineId(disciplineId)
+                .stream()
+                .map(disciplineLecturerMapper::toModel)
+                .toList();
     }
 }

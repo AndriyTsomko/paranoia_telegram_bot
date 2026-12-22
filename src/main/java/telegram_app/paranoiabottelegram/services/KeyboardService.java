@@ -9,6 +9,7 @@ import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.InlineKe
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.KeyboardButton;
 import org.telegram.telegrambots.meta.api.objects.replykeyboard.buttons.KeyboardRow;
 import telegram_app.paranoiabottelegram.constants.Constants;
+import telegram_app.paranoiabottelegram.models.DisciplineLecturer;
 import telegram_app.paranoiabottelegram.models.UserState;
 import telegram_app.paranoiabottelegram.models.inline_keyboard_buttons.InlineKeyboardCreateAndEditButton;
 import telegram_app.paranoiabottelegram.models.inline_keyboard_buttons.InlineKeyboardSimpleButton;
@@ -30,8 +31,8 @@ import static telegram_app.paranoiabottelegram.constants.Constants.REVIEW_FILES;
 @Component
 @RequiredArgsConstructor
 public class KeyboardService {
-    private final DisciplineLecturerService disciplineLecturerService;
     private final HomeworkService homeworkService;
+    private final DisciplineService disciplineService;
 
     public InlineKeyboardMarkup getHomeworkInlineKeyboard(UserState user) {
         List<InlineKeyboardButton> buttons = INLINE_KEYBOARD_HOMEWORK_CREATING_BUTTON_LIST.stream()
@@ -64,17 +65,31 @@ public class KeyboardService {
 
     public InlineKeyboardMarkup getDisciplinesInlineKeyboard() {
         return InlineKeyboardMarkup.builder()
-                .keyboard(disciplineLecturerService.findAll().stream()
+                .keyboard(disciplineService.findAll().stream()
                         .map(
-                                model -> new InlineKeyboardRow(InlineKeyboardButton.builder()
-                                        .text(model.getDiscipline().getName())
-                                        .callbackData(model.getDiscipline().getName())
-                                        .build())
+                                model -> new InlineKeyboardRow(
+                                        InlineKeyboardButton.builder()
+                                                .text(model.getName())
+                                                .callbackData(String.valueOf(model.getId()))
+                                                .build())
                         )
                         .toList())
                 .build();
-
     }
+
+    public InlineKeyboardMarkup getLecturerInlineKeyboard(List<DisciplineLecturer> disciplineLecturerList) {
+        return InlineKeyboardMarkup.builder()
+                .keyboard(disciplineLecturerList.stream()
+                        .map(
+                                model -> new InlineKeyboardRow(InlineKeyboardButton.builder()
+                                                .text(model.getLecturer().getName())
+                                                .callbackData(String.valueOf(model.getId()))
+                                                .build())
+                        )
+                        .toList())
+                .build();
+    }
+    //todo Винести в окремий метод
 
     public ReplyKeyboardMarkup getMainKeyboard() {
         KeyboardRow row1 = new KeyboardRow();
@@ -125,7 +140,6 @@ public class KeyboardService {
                 .build();
     }
 
-
     private void fillInlineKeyboardRows(List<InlineKeyboardRow> keyboardRows,
                                         List<InlineKeyboardButton> buttons) {
         for (int i = 0; i < buttons.size(); i += 2) {
@@ -136,5 +150,4 @@ public class KeyboardService {
             }
         }
     }
-
 }

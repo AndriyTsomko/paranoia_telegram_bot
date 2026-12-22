@@ -2,8 +2,8 @@ package telegram_app.paranoiabottelegram.handlers.message_input_handlers;
 
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.objects.message.Message;
-import telegram_app.paranoiabottelegram.DeadlineParser;
-import telegram_app.paranoiabottelegram.HomeworkPrinter;
+import telegram_app.paranoiabottelegram.parsers.DeadlineParser;
+import telegram_app.paranoiabottelegram.services.HomeworkSender;
 import telegram_app.paranoiabottelegram.handlers.abstract_classes.AbstractFieldInputMessageHandler;
 import telegram_app.paranoiabottelegram.models.BotState;
 import telegram_app.paranoiabottelegram.models.Homework;
@@ -20,14 +20,14 @@ import java.util.Optional;
 @Component
 public class TwoDateInputHandler extends AbstractFieldInputMessageHandler {
     private final HomeworkService homeworkService;
-    private final HomeworkPrinter homeworkPrinter;
+    private final HomeworkSender homeworkSender;
 
     public TwoDateInputHandler(KeyboardService keyboardService,
                                TelegramMessageSender telegramMessageSender,
-                               UserStateService userStateService, HomeworkService homeworkService, HomeworkPrinter homeworkPrinter) {
+                               UserStateService userStateService, HomeworkService homeworkService, HomeworkSender homeworkSender) {
         super(keyboardService, telegramMessageSender, userStateService);
         this.homeworkService = homeworkService;
-        this.homeworkPrinter = homeworkPrinter;
+        this.homeworkSender = homeworkSender;
     }
 
     @Override
@@ -51,7 +51,7 @@ public class TwoDateInputHandler extends AbstractFieldInputMessageHandler {
                 if (homeworksBetweenDates.isEmpty()) {
                     telegramMessageSender.sendMessage(chatId, "Не знайдено дз");
                 } else {
-                    homeworksBetweenDates.forEach(homework -> homeworkPrinter.printHomework(homework, chatId));
+                    homeworksBetweenDates.forEach(homework -> homeworkSender.printHomework(homework, chatId));
                 }
             }else {
                 telegramMessageSender.sendMessage(chatId, "Дату введено некоректно");

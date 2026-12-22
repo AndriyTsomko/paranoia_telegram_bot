@@ -1,7 +1,7 @@
 package telegram_app.paranoiabottelegram.handlers.message_input_handlers;
 
 import org.springframework.stereotype.Component;
-import telegram_app.paranoiabottelegram.DeadlineParser;
+import telegram_app.paranoiabottelegram.parsers.DeadlineParser;
 import telegram_app.paranoiabottelegram.handlers.abstract_classes.AbstractFieldInputMessageHandler;
 import telegram_app.paranoiabottelegram.models.BotState;
 import telegram_app.paranoiabottelegram.models.UserState;
