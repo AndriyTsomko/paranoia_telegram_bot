@@ -2,7 +2,7 @@ package telegram_app.paranoiabottelegram.handlers.callbackquery_handlers;
 
 import org.springframework.stereotype.Component;
 import org.telegram.telegrambots.meta.api.objects.CallbackQuery;
-import telegram_app.paranoiabottelegram.HomeworkPrinter;
+import telegram_app.paranoiabottelegram.services.HomeworkSender;
 import telegram_app.paranoiabottelegram.constants.Constants;
 import telegram_app.paranoiabottelegram.handlers.abstract_classes.AbstractCallbackQueryHandler;
 import telegram_app.paranoiabottelegram.models.BotState;
@@ -20,15 +20,15 @@ import java.util.List;
 public class ReviewFilesHandler extends AbstractCallbackQueryHandler {
 
     private final FileService fileService;
-    private final HomeworkPrinter homeworkPrinter;
+    private final HomeworkSender homeworkSender;
     private final HomeworkService homeworkService;
 
     public ReviewFilesHandler(KeyboardService keyboardService,
                               TelegramMessageSender telegramMessageSender,
-                              UserStateService userStateService, FileService fileService, HomeworkPrinter homeworkPrinter, HomeworkService homeworkService) {
+                              UserStateService userStateService, FileService fileService, HomeworkSender homeworkSender, HomeworkService homeworkService) {
         super(keyboardService, telegramMessageSender, userStateService);
         this.fileService = fileService;
-        this.homeworkPrinter = homeworkPrinter;
+        this.homeworkSender = homeworkSender;
         this.homeworkService = homeworkService;
     }
 
@@ -50,7 +50,7 @@ public class ReviewFilesHandler extends AbstractCallbackQueryHandler {
             telegramMessageSender.sendMessage(chatId, "", files);
         }
 
-        homeworkPrinter.printHomework(homeworkService.findById(homeworkId).get(), chatId);
+        homeworkSender.printHomework(homeworkService.findById(homeworkId).get(), chatId);
 
     }
 
