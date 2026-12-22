@@ -201,8 +201,9 @@ public class TelegramMessageSender {
             telegramClient.execute(sendMessage);
         } catch (TelegramApiException e) {
             throw new RuntimeException(String.format(
-                    "Помилка при відправці повідомлення\n\n\"%s\"\n\n до користувача з id %d",
-                    text, chatId
+                    "Помилка при відправці повідомлення\n\n\"%s\"\n\n до користувача з id %d %s",
+                    text, chatId,
+                    e.getMessage()
             ));
         }
     }
@@ -212,8 +213,9 @@ public class TelegramMessageSender {
             telegramClient.execute(deleteMessage);
         } catch (TelegramApiException e) {
             throw new RuntimeException(String.format(
-                    "Помилка при видаленні повідомлення з id повідомлення %d користувача з id %d",
-                    chatId, deleteMessage.getMessageId()
+                    "Помилка при видаленні повідомлення з id повідомлення %d користувача з id %d %s",
+                    chatId, deleteMessage.getMessageId(),
+                    e.getMessage()
             ));
         }
     }
