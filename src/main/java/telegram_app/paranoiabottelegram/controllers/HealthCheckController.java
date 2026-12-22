@@ -1,4 +1,4 @@
-package telegram_app.paranoiabottelegram;
+package telegram_app.paranoiabottelegram.controllers;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
