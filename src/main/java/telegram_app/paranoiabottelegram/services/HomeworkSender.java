@@ -1,4 +1,4 @@
-package telegram_app.paranoiabottelegram;
+package telegram_app.paranoiabottelegram.services;
 
 import lombok.RequiredArgsConstructor;
 import lombok.SneakyThrows;
@@ -8,7 +8,7 @@ import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 import org.telegram.telegrambots.meta.generics.TelegramClient;
 import telegram_app.paranoiabottelegram.models.Homework;
 import telegram_app.paranoiabottelegram.models.UserState;
-import telegram_app.paranoiabottelegram.services.KeyboardService;
+import telegram_app.paranoiabottelegram.parsers.DeadlineParser;
 import telegram_app.paranoiabottelegram.telegram.TelegramMessageSender;
 
 import java.time.format.TextStyle;
@@ -16,7 +16,7 @@ import java.util.Locale;
 
 @Component
 @RequiredArgsConstructor
-public class HomeworkPrinter {
+public class HomeworkSender {
     private final TelegramMessageSender telegramMessageSender;
     private final TelegramClient telegramClient;
     private final KeyboardService keyboardService;
