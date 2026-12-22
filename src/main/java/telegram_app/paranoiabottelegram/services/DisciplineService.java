@@ -50,4 +50,8 @@ public class DisciplineService implements ServiceInterface<Discipline, Disciplin
     public Optional<Discipline> findById(Long id) {
         return repository.findById(id).stream().map(mapper::toModel).findFirst();
     }
+
+    public Optional<Discipline> findByName(String name) {
+        return repository.findDisciplineEntityByName(name).stream().map(mapper::toModel).findFirst();
+    }
 }
