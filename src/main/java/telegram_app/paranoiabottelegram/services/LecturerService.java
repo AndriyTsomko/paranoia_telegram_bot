@@ -48,4 +48,8 @@ public class LecturerService implements ServiceInterface<Lecturer, LecturerEntit
     public Optional<Lecturer> findById(Long id) {
         return repository.findById(id).stream().map(mapper::toModel).findFirst();
     }
+
+    public Optional<Lecturer> findByName(String name) {
+        return repository.findLecturerEntityByName(name).stream().map(mapper::toModel).findFirst();
+    }
 }
